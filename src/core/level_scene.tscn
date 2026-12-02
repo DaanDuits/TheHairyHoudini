@@ -1,3 +1,26 @@
 [gd_scene format=3 uid="uid://cjuqtv6pr7ijh"]
 
+[ext_resource type="PackedScene" uid="uid://dvsiu82vryj5q" path="res://src/gameplay/player/player.tscn" id="1_6xo0p"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_57qmd"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_d0u6y"]
+
 [node name="SceneRoot" type="Node2D" unique_id=136089362]
+
+[node name="Ceiling" type="StaticBody2D" parent="." unique_id=1896175278]
+rotation = -3.1415925
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=1568080762]
+shape = SubResource("WorldBoundaryShape2D_57qmd")
+
+[node name="Player" parent="." unique_id=2137756142 instance=ExtResource("1_6xo0p")]
+position = Vector2(0, 100)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=561037082]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=40423971]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1971248131]
+position = Vector2(0, 320)
+shape = SubResource("WorldBoundaryShape2D_d0u6y")
