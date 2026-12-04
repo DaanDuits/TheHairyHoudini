@@ -1,18 +1,30 @@
 [gd_scene format=3 uid="uid://cjuqtv6pr7ijh"]
 
 [ext_resource type="PackedScene" uid="uid://dvsiu82vryj5q" path="res://src/gameplay/player/player.tscn" id="1_6xo0p"]
+[ext_resource type="Texture2D" uid="uid://b1m7sqynaq10r" path="res://assets/textures/Floor.png" id="1_rv2eo"]
+[ext_resource type="Texture2D" uid="uid://dmpuq4jl5mcb7" path="res://assets/textures/Background.png" id="1_sh1m5"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_57qmd"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_d0u6y"]
+distance = -4.0
 
 [node name="SceneRoot" type="Node2D" unique_id=136089362]
 
 [node name="Ceiling" type="StaticBody2D" parent="." unique_id=1896175278]
+position = Vector2(0, 32)
 rotation = -3.1415925
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=1568080762]
 shape = SubResource("WorldBoundaryShape2D_57qmd")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=850410186]
+texture = ExtResource("1_sh1m5")
+
+[node name="FloorVisual" type="Sprite2D" parent="." unique_id=1609055816]
+position = Vector2(0, 180.865)
+scale = Vector2(1152, 297.415)
+texture = ExtResource("1_rv2eo")
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=40423971]
 
@@ -22,5 +34,6 @@ shape = SubResource("WorldBoundaryShape2D_d0u6y")
 
 [node name="Player" parent="." unique_id=2137756142 instance=ExtResource("1_6xo0p")]
 position = Vector2(0, 100)
+speed = 150
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=561037082]
