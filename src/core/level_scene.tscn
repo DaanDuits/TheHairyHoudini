@@ -1,39 +1,79 @@
 [gd_scene format=3 uid="uid://cjuqtv6pr7ijh"]
 
 [ext_resource type="PackedScene" uid="uid://dvsiu82vryj5q" path="res://src/gameplay/player/player.tscn" id="1_6xo0p"]
+[ext_resource type="Texture2D" uid="uid://do6qkpem13evu" path="res://assets/textures/BackGround_Layer2.png" id="1_bg4jo"]
 [ext_resource type="Texture2D" uid="uid://b1m7sqynaq10r" path="res://assets/textures/Floor.png" id="1_rv2eo"]
-[ext_resource type="Texture2D" uid="uid://dmpuq4jl5mcb7" path="res://assets/textures/Background.png" id="1_sh1m5"]
+[ext_resource type="Texture2D" uid="uid://y0nt3lh1b5yt" path="res://assets/textures/Background_Layer1.png" id="2_ln1ds"]
+[ext_resource type="Material" uid="uid://bn428tm0n78jb" path="res://assets/materials/post-processing.tres" id="5_ln1ds"]
+[ext_resource type="Script" uid="uid://d18xf5pkl8sju" path="res://src/post_processing/vignette_in_out.gd" id="6_yvhuw"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_57qmd"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_d0u6y"]
-distance = -4.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(64, 540)
 
 [node name="SceneRoot" type="Node2D" unique_id=136089362]
 
 [node name="Ceiling" type="StaticBody2D" parent="." unique_id=1896175278]
-position = Vector2(0, 32)
+position = Vector2(960, 604)
 rotation = -3.1415925
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=1568080762]
 shape = SubResource("WorldBoundaryShape2D_57qmd")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=850410186]
-texture = ExtResource("1_sh1m5")
-
-[node name="FloorVisual" type="Sprite2D" parent="." unique_id=1609055816]
-position = Vector2(0, 180.865)
-scale = Vector2(1152, 297.415)
-texture = ExtResource("1_rv2eo")
-
 [node name="Floor" type="StaticBody2D" parent="." unique_id=40423971]
+position = Vector2(960, 1080)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1971248131]
-position = Vector2(0, 320)
 shape = SubResource("WorldBoundaryShape2D_d0u6y")
 
-[node name="Player" parent="." unique_id=2137756142 instance=ExtResource("1_6xo0p")]
-position = Vector2(0, 100)
-speed = 150
+[node name="TriggerRight" type="Area2D" parent="." unique_id=2131264233]
+position = Vector2(1952, 810)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerRight" unique_id=405663263]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="BackgroundLayer2" type="Sprite2D" parent="." unique_id=2145392720]
+position = Vector2(960, 540)
+texture = ExtResource("1_bg4jo")
+
+[node name="BackgroundLayer1" type="Sprite2D" parent="." unique_id=2027709684]
+position = Vector2(960, 540)
+texture = ExtResource("2_ln1ds")
+
+[node name="FloorVisual" type="Sprite2D" parent="." unique_id=1609055816]
+position = Vector2(960, 540)
+texture = ExtResource("1_rv2eo")
+
+[node name="ResetPoint" type="Node2D" parent="." unique_id=1436636891]
+position = Vector2(40, 796)
+scale = Vector2(0.5, 0.5)
+
+[node name="Player" parent="." unique_id=2137756142 node_paths=PackedStringArray("resetPoint") instance=ExtResource("1_6xo0p")]
+position = Vector2(40, 796)
+resetPoint = NodePath("../ResetPoint")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=561037082]
+position = Vector2(960, 540)
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1768107032]
+position = Vector2(960, 540)
+copy_mode = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1733779655]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1734226593]
+material = ExtResource("5_ln1ds")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_yvhuw")
+speed = 6.0
+
+[connection signal="body_entered" from="TriggerRight" to="Player" method="_on_trigger_right_body_entered"]
+[connection signal="trigger_entered" from="Player" to="CanvasLayer/ColorRect" method="_on_player_trigger_entered"]
+[connection signal="transition_finished" from="CanvasLayer/ColorRect" to="Player" method="_on_color_rect_transition_finished"]
