@@ -62,9 +62,9 @@ position = Vector2(960, 540)
 position = Vector2(960, 540)
 copy_mode = 2
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1733779655]
+[node name="Vignette" type="CanvasLayer" parent="." unique_id=1733779655]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1734226593]
+[node name="ColorRect" type="ColorRect" parent="Vignette" unique_id=1734226593]
 material = ExtResource("5_ln1ds")
 anchors_preset = 15
 anchor_right = 1.0
@@ -75,5 +75,5 @@ script = ExtResource("6_yvhuw")
 speed = 6.0
 
 [connection signal="body_entered" from="TriggerRight" to="Player" method="_on_trigger_right_body_entered"]
-[connection signal="trigger_entered" from="Player" to="CanvasLayer/ColorRect" method="_on_player_trigger_entered"]
-[connection signal="transition_finished" from="CanvasLayer/ColorRect" to="Player" method="_on_color_rect_transition_finished"]
+[connection signal="trigger_entered" from="Player" to="Vignette/ColorRect" method="_on_player_trigger_entered"]
+[connection signal="transition_finished" from="Vignette/ColorRect" to="Player" method="_on_color_rect_transition_finished"]
